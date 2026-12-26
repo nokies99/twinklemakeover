@@ -1,0 +1,7 @@
+function doPost(e) {
+  const p = e.parameter;
+  const safe = v => "'" + String(v || "").slice(0, 100);
+  SpreadsheetApp.getActiveSpreadsheet().getSheets()[0].appendRow(
+    [new Date(), safe(p.name), safe(p.phone), safe(p.service), safe(p.date), safe(p.time), "New"]);
+  return ContentService.createTextOutput("ok");
+}
